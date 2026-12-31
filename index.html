@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -239,6 +238,31 @@ textarea{
   opacity:0;
  }
 }
+
+/* Music entry screen */
+#musicGate{
+ position:fixed;
+ inset:0;
+ z-index:100;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:25px;
+ background:radial-gradient(ellipse at center,#182747,#080d1c 70%,#03050d);
+}
+
+#musicGate h2{
+ color:#ffe5a0;
+ text-shadow:0 0 15px #d99b39;
+}
+
+#musicGate button{
+ font-size:17px;
+ padding:15px 32px;
+}
+
 </style>
 </head>
 
@@ -246,6 +270,18 @@ textarea{
 
 <div class="stars"></div>
 <div id="sky"></div>
+
+<!-- Background music -->
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+<!-- One-time music entry screen -->
+<div id="musicGate">
+ <div style="font-size:55px">✨</div>
+ <h2>A little New Year surprise</h2>
+ <p>Something special is waiting for you...</p>
+ <button onclick="enterSurprise()">Tap to enter 💌</button>
+ <p class="small">Turn on your sound for the experience 🎶</p>
+</div>
 
 <section class="page active" id="intro">
 
@@ -346,6 +382,29 @@ textarea{
 
 <script>
 
+let showStarted=false;
+
+async function enterSurprise(){
+
+ const music=document.getElementById('bgMusic');
+
+ music.volume=0.30;
+
+ try{
+  await music.play();
+ }catch(error){
+  alert("Music could not start. Please check that music.mp3 is uploaded.");
+ }
+
+ document.getElementById('musicGate').style.display='none';
+
+ if(!showStarted){
+  showStarted=true;
+  startNewYearShow();
+ }
+
+}
+
 function changePage(id){
  document.querySelectorAll('.page').forEach(p=>{
   p.classList.remove('active');
@@ -439,7 +498,8 @@ function confetti(){
  }
 }
 
-window.addEventListener('load',()=>{
+/* Rocket and fireworks start after music entry */
+function startNewYearShow(){
 
  const rocket=document.getElementById('rocket');
 
@@ -449,7 +509,6 @@ window.addEventListener('load',()=>{
 
   rocket.remove();
 
-  // Big golden fireworks explosion
   burst();
 
   setTimeout(burst,180);
@@ -463,7 +522,7 @@ window.addEventListener('load',()=>{
 
  },2500);
 
-});
+}
 
 function showEnvelope(){
  changePage('letterPage');
