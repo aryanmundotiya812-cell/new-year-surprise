@@ -5,152 +5,260 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy New Year Manya ✨</title>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(ellipse at 50% 100%,#172b43 0%,#080f20 48%,#030711 100%);
+ color:#f9e8bb;
  font-family:Georgia,serif;
- background:linear-gradient(135deg,#fce4ec,#e9e2ff,#fff0d9);
- color:#604b68;text-align:center;
+ text-align:center;
  overflow-x:hidden;
 }
-.page{min-height:100vh;padding:35px 18px;display:flex;
- flex-direction:column;align-items:center;justify-content:center}
-h1{font-size:clamp(36px,8vw,65px);color:#a65d89}
+.page{
+ min-height:100vh;
+ padding:35px 18px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ z-index:2;
+}
+.hidden{display:none!important}
+h1{
+ color:#f9d98a;
+ font-size:clamp(38px,8vw,65px);
+ text-shadow:0 0 12px #e8b95b,0 0 30px #b77b28;
+}
+p{line-height:1.9}
 button{
- border:0;border-radius:30px;padding:13px 25px;
- background:#bd7da7;color:white;font-size:16px;
- cursor:pointer;box-shadow:0 5px 15px #bd7da755;
+ background:linear-gradient(135deg,#f5d68d,#bd873c);
+ color:#17101a;
+ border:1px solid #ffe7a8;
+ border-radius:30px;
+ padding:13px 25px;
+ font-size:16px;
+ font-family:Georgia,serif;
+ cursor:pointer;
+ box-shadow:0 0 20px #d9a64c55;
+ transition:.3s;
 }
-button:hover{transform:scale(1.04)}
-.hidden{display:none}
-.rocket{font-size:65px;animation:launch 2s ease-in forwards}
-@keyframes launch{
- 0%{transform:translateY(0) rotate(-10deg)}
- 100%{transform:translateY(-110vh) rotate(15deg)}
+button:hover{transform:scale(1.05);box-shadow:0 0 28px #f6d58a99}
+#sky{
+ position:fixed;inset:0;
+ overflow:hidden;pointer-events:none;z-index:1;
 }
+.star{
+ position:absolute;background:#fff3c5;
+ border-radius:50%;
+ animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.2;transform:scale(.5)}}
+.rocket{
+ position:fixed;
+ left:50%;bottom:-100px;
+ transform:translateX(-50%);
+ font-size:55px;
+ z-index:5;
+ animation:rocketUp 2.2s ease-in forwards;
+}
+@keyframes rocketUp{
+ 0%{bottom:-100px;transform:translateX(-50%) rotate(-15deg)}
+ 100%{bottom:110vh;transform:translateX(-50%) rotate(15deg)}
+}
+.gold-title{
+ font-size:clamp(38px,8vw,66px);
+ color:#ffe4a0;
+ text-shadow:0 0 10px #ffcf66,0 0 30px #d99a36,0 0 55px #b77b28;
+ animation:glow 2s infinite alternate;
+}
+@keyframes glow{to{filter:brightness(1.35)}}
 .card{
- background:#ffffffc9;border:1px solid #fff;
- border-radius:22px;padding:27px;
- max-width:540px;width:100%;
- box-shadow:0 12px 35px #9d77a522;
- line-height:1.8;
+ width:100%;max-width:560px;
+ background:linear-gradient(145deg,#111c30ee,#17243bee);
+ border:1px solid #c99b50;
+ border-radius:22px;
+ padding:28px;
+ box-shadow:0 0 30px #b9873b22,inset 0 0 20px #d6ac5420;
+ line-height:1.9;
 }
-.envelope{font-size:90px;cursor:pointer}
+.card h2{color:#f7d58b}
+.envelope{
+ font-size:90px;cursor:pointer;
+ filter:drop-shadow(0 0 15px #d5a54d);
+ animation:float 2.5s ease-in-out infinite;
+}
+@keyframes float{50%{transform:translateY(-12px)}}
 textarea{
- width:100%;min-height:110px;padding:14px;
- border:1px solid #d9b9d4;border-radius:14px;
+ width:100%;min-height:120px;
+ padding:15px;border-radius:13px;
+ border:1px solid #c99b50;
+ background:#081222;color:#fff0cb;
  font:16px Georgia;resize:vertical;
- background:#fffafd;color:#604b68;
 }
-#sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.spark{
- position:absolute;top:-20px;font-size:22px;
- animation:fall 3s linear forwards;
+textarea::placeholder{color:#b6a88c}
+.small{font-size:13px;color:#c9b88e}
+#fireworks{
+ position:fixed;inset:0;
+ pointer-events:none;z-index:3;
 }
-@keyframes fall{
- to{transform:translateY(110vh) rotate(500deg);opacity:0}
+.particle{
+ position:absolute;width:4px;height:4px;
+ border-radius:50%;
+ animation:burst 1.5s ease-out forwards;
+ box-shadow:0 0 8px currentColor;
 }
-.small{font-size:13px;color:#977d98}
+@keyframes burst{
+ from{transform:translate(0,0) scale(1);opacity:1}
+ to{transform:translate(var(--x),var(--y)) scale(.1);opacity:0}
+}
+.skyline{
+ position:fixed;bottom:0;left:0;width:100%;
+ height:65px;z-index:1;opacity:.55;
+ background:linear-gradient(transparent,#17283a);
+}
 </style>
 </head>
+
 <body>
-<div id="sparkles"></div>
+<div id="sky"></div>
+<div id="fireworks"></div>
+<div class="skyline"></div>
 
-<section class="page" id="intro">
- <div style="font-size:55px">✨ 🎀 ✨</div>
- <h1>A New Year Surprise</h1>
- <p>A little something to welcome 2027...</p>
- <button onclick="launch()">Launch the surprise 🚀</button>
+<section class="page" id="welcome">
+ <div style="font-size:30px;color:#e9c77c">✦ ✧ ✦</div>
+ <div class="gold-title" id="mainTitle">Happy New Year<br>Manya!</div>
+ <p id="subtitle">A little surprise to welcome your 2027 ✨</p>
+ <p class="small">Wishing you a beautiful year ahead</p>
+ <button onclick="showEnvelope()">Open your little surprise 💌</button>
 </section>
 
-<section class="page hidden" id="greeting">
- <div class="rocket" id="rocket">🚀</div>
- <h1>Happy New Year,<br>Manya! 🎆</h1>
- <p>Wishing you a beautiful 2027 ✨</p>
- <button onclick="showLetter()">Open your little note 💌</button>
-</section>
-
-<section class="page hidden" id="letter">
+<section class="page hidden" id="letterPage">
  <div class="envelope" onclick="openLetter()">💌</div>
- <p>Tap the envelope to open it</p>
+ <p>Tap to open your little note</p>
+
  <div class="card hidden" id="letterContent">
-  <h2>Dear Manya, 💗</h2>
+  <h2>Dear Manya, 💌</h2>
+
   <p>Happy New Yearrr! 🎆</p>
+
   <p>Hope aapka 2026 achha gaya ho aur 2027 usse bhi zyada amazing ho!</p>
-  <p>Aapka comeback ho seriously aur jo bhi aapke dreams hain woh pure hon. 😂📈</p>
-  <p>I hope aap apne goals ke aur close jao, naye experiences enjoy karo, lots of happy memories banao aur jo bhi dreams aapne dekhe hain unke liye achhi progress karo.</p>
-  <p>Wishing you a year full of happiness, success and little moments worth remembering.</p>
-  <h3>Have a wonderful 2027! ✨</h3>
+
+  <p>aapka comeback ho seriously aur jo bhi aapke dreams hai wo pure ho</p>
+
+  <p>I hope aap apne goals ke aur close jao naye experiences enjoy karo lots of happy memories banao aur jo bhi dreams aapne dekhe hain unke liye achhi progress karo</p>
+
+  <p>Wishing you a year full of happiness, success and little moments worth remembering</p>
+
+  <h3 style="color:#f5d58d">Have a wonderful 2027! ✨</h3>
+
   <p class="small">— A little New Year surprise</p>
+
   <button onclick="showWish()">Drop a wish ✨</button>
  </div>
 </section>
 
-<section class="page hidden" id="wish">
+<section class="page hidden" id="wishPage">
  <div class="card">
-  <h1 style="font-size:38px">Drop a wish ✨</h1>
+  <h2>Make a little wish ✨</h2>
   <p>What's one thing you're wishing for this year?</p>
   <form id="wishForm">
-   <textarea id="wishText" name="wish" maxlength="500"
-    placeholder="Write your wish here... (optional)"></textarea>
+   <textarea id="wishText" maxlength="500"
+   placeholder="Write your wish here..."></textarea>
    <br><br>
    <button type="submit">Send my wish 🎉</button>
   </form>
-  <p class="small" id="status"></p>
+  <p id="status" class="small"></p>
  </div>
 </section>
 
 <section class="page hidden" id="finish">
- <div style="font-size:70px">🎉✨🎊</div>
- <h1 style="font-size:42px">Wish received!</h1>
- <p>Thank you for sharing a little piece of your 2027. 💗</p>
- <p>May this year bring you wonderful possibilities!</p>
+ <div style="font-size:65px">🎉 ✨ 🎊</div>
+ <h1 class="gold-title" style="font-size:43px">Wish received!</h1>
+ <p>Thank you for sharing your wish ✨</p>
+ <p>May 2027 bring you lots of happiness! 💛</p>
 </section>
 
 <script>
-function page(id){
+// Starry night sky
+const sky=document.getElementById('sky');
+for(let i=0;i<100;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*90+'%';
+ s.style.width=s.style.height=(Math.random()*3+1)+'px';
+ s.style.animationDelay=Math.random()*3+'s';
+ sky.appendChild(s);
+}
+
+function changePage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
  document.getElementById(id).classList.remove('hidden');
 }
-function launch(){
- page('greeting');
- const rocket=document.getElementById('rocket');
- rocket.style.animation='none';
- void rocket.offsetWidth;
- rocket.style.animation='launch 2s ease-in forwards';
- setTimeout(confetti,1700);
+
+// Fireworks
+function burst(){
+ const area=document.getElementById('fireworks');
+ const colors=['#ffd36e','#fff1bc','#83c9e9','#e98c86','#a5d9a1'];
+ for(let j=0;j<5;j++){
+  const cx=Math.random()*100;
+  const cy=15+Math.random()*50;
+  for(let i=0;i<22;i++){
+   const p=document.createElement('span');
+   const angle=(Math.PI*2*i)/22;
+   const distance=45+Math.random()*75;
+   p.className='particle';
+   p.style.left=cx+'%';
+   p.style.top=cy+'%';
+   p.style.color=colors[Math.floor(Math.random()*colors.length)];
+   p.style.background='currentColor';
+   p.style.setProperty('--x',Math.cos(angle)*distance+'px');
+   p.style.setProperty('--y',Math.sin(angle)*distance+'px');
+   area.appendChild(p);
+   setTimeout(()=>p.remove(),1700);
+  }
+ }
 }
-function showLetter(){page('letter')}
+
+// Automatic rocket launch as soon as page opens
+window.addEventListener('load',()=>{
+ const rocket=document.createElement('div');
+ rocket.className='rocket';
+ rocket.textContent='🚀';
+ document.body.appendChild(rocket);
+
+ setTimeout(()=>{
+  rocket.remove();
+  burst();
+  setTimeout(burst,500);
+  setTimeout(burst,1100);
+ },2200);
+});
+
+function showEnvelope(){
+ changePage('letterPage');
+ burst();
+}
 function openLetter(){
  document.getElementById('letterContent').classList.remove('hidden');
- confetti();
+ burst();
 }
-function showWish(){page('wish')}
-function confetti(){
- const area=document.getElementById('sparkles');
- const symbols=['✨','🎉','💗','⭐','🎊'];
- for(let i=0;i<35;i++){
-  const s=document.createElement('span');
-  s.className='spark';
-  s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  s.style.left=Math.random()*100+'%';
-  s.style.animationDelay=Math.random()*1.5+'s';
-  area.appendChild(s);
-  setTimeout(()=>s.remove(),4500);
- }
+function showWish(){
+ changePage('wishPage');
 }
-document.getElementById('wishForm').addEventListener('submit',async e=>{
+document.getElementById('wishForm').addEventListener('submit',e=>{
  e.preventDefault();
  const wish=document.getElementById('wishText').value.trim();
+ const status=document.getElementById('status');
  if(!wish){
-  document.getElementById('status').textContent='Write a little wish first 💗';
+  status.textContent='Write your wish first ✨';
   return;
  }
- document.getElementById('status').textContent='Sending...';
- // Formspree connection will be added in the next step.
- document.getElementById('status').textContent=
- 'The wish form is not connected yet. We will set it up next!';
+ status.textContent='Wish submission will be connected next!';
 });
 </script>
 </body>
