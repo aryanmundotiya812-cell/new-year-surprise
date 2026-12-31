@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year Manya ✨</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#fce4ec,#e9e2ff,#fff0d9);
+ color:#604b68;text-align:center;
+ overflow-x:hidden;
+}
+.page{min-height:100vh;padding:35px 18px;display:flex;
+ flex-direction:column;align-items:center;justify-content:center}
+h1{font-size:clamp(36px,8vw,65px);color:#a65d89}
+button{
+ border:0;border-radius:30px;padding:13px 25px;
+ background:#bd7da7;color:white;font-size:16px;
+ cursor:pointer;box-shadow:0 5px 15px #bd7da755;
+}
+button:hover{transform:scale(1.04)}
+.hidden{display:none}
+.rocket{font-size:65px;animation:launch 2s ease-in forwards}
+@keyframes launch{
+ 0%{transform:translateY(0) rotate(-10deg)}
+ 100%{transform:translateY(-110vh) rotate(15deg)}
+}
+.card{
+ background:#ffffffc9;border:1px solid #fff;
+ border-radius:22px;padding:27px;
+ max-width:540px;width:100%;
+ box-shadow:0 12px 35px #9d77a522;
+ line-height:1.8;
+}
+.envelope{font-size:90px;cursor:pointer}
+textarea{
+ width:100%;min-height:110px;padding:14px;
+ border:1px solid #d9b9d4;border-radius:14px;
+ font:16px Georgia;resize:vertical;
+ background:#fffafd;color:#604b68;
+}
+#sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.spark{
+ position:absolute;top:-20px;font-size:22px;
+ animation:fall 3s linear forwards;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(500deg);opacity:0}
+}
+.small{font-size:13px;color:#977d98}
+</style>
+</head>
+<body>
+<div id="sparkles"></div>
+
+<section class="page" id="intro">
+ <div style="font-size:55px">✨ 🎀 ✨</div>
+ <h1>A New Year Surprise</h1>
+ <p>A little something to welcome 2027...</p>
+ <button onclick="launch()">Launch the surprise 🚀</button>
+</section>
+
+<section class="page hidden" id="greeting">
+ <div class="rocket" id="rocket">🚀</div>
+ <h1>Happy New Year,<br>Manya! 🎆</h1>
+ <p>Wishing you a beautiful 2027 ✨</p>
+ <button onclick="showLetter()">Open your little note 💌</button>
+</section>
+
+<section class="page hidden" id="letter">
+ <div class="envelope" onclick="openLetter()">💌</div>
+ <p>Tap the envelope to open it</p>
+ <div class="card hidden" id="letterContent">
+  <h2>Dear Manya, 💗</h2>
+  <p>Happy New Yearrr! 🎆</p>
+  <p>Hope aapka 2026 achha gaya ho aur 2027 usse bhi zyada amazing ho!</p>
+  <p>Aapka comeback ho seriously aur jo bhi aapke dreams hain woh pure hon. 😂📈</p>
+  <p>I hope aap apne goals ke aur close jao, naye experiences enjoy karo, lots of happy memories banao aur jo bhi dreams aapne dekhe hain unke liye achhi progress karo.</p>
+  <p>Wishing you a year full of happiness, success and little moments worth remembering.</p>
+  <h3>Have a wonderful 2027! ✨</h3>
+  <p class="small">— A little New Year surprise</p>
+  <button onclick="showWish()">Drop a wish ✨</button>
+ </div>
+</section>
+
+<section class="page hidden" id="wish">
+ <div class="card">
+  <h1 style="font-size:38px">Drop a wish ✨</h1>
+  <p>What's one thing you're wishing for this year?</p>
+  <form id="wishForm">
+   <textarea id="wishText" name="wish" maxlength="500"
+    placeholder="Write your wish here... (optional)"></textarea>
+   <br><br>
+   <button type="submit">Send my wish 🎉</button>
+  </form>
+  <p class="small" id="status"></p>
+ </div>
+</section>
+
+<section class="page hidden" id="finish">
+ <div style="font-size:70px">🎉✨🎊</div>
+ <h1 style="font-size:42px">Wish received!</h1>
+ <p>Thank you for sharing a little piece of your 2027. 💗</p>
+ <p>May this year bring you wonderful possibilities!</p>
+</section>
+
+<script>
+function page(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+function launch(){
+ page('greeting');
+ const rocket=document.getElementById('rocket');
+ rocket.style.animation='none';
+ void rocket.offsetWidth;
+ rocket.style.animation='launch 2s ease-in forwards';
+ setTimeout(confetti,1700);
+}
+function showLetter(){page('letter')}
+function openLetter(){
+ document.getElementById('letterContent').classList.remove('hidden');
+ confetti();
+}
+function showWish(){page('wish')}
+function confetti(){
+ const area=document.getElementById('sparkles');
+ const symbols=['✨','🎉','💗','⭐','🎊'];
+ for(let i=0;i<35;i++){
+  const s=document.createElement('span');
+  s.className='spark';
+  s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  s.style.left=Math.random()*100+'%';
+  s.style.animationDelay=Math.random()*1.5+'s';
+  area.appendChild(s);
+  setTimeout(()=>s.remove(),4500);
+ }
+}
+document.getElementById('wishForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const wish=document.getElementById('wishText').value.trim();
+ if(!wish){
+  document.getElementById('status').textContent='Write a little wish first 💗';
+  return;
+ }
+ document.getElementById('status').textContent='Sending...';
+ // Formspree connection will be added in the next step.
+ document.getElementById('status').textContent=
+ 'The wish form is not connected yet. We will set it up next!';
+});
+</script>
+</body>
+</html>
